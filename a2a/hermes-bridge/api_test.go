@@ -439,10 +439,7 @@ func TestAPI_FailuresAreNamed(t *testing.T) {
 		handle func(w http.ResponseWriter, r *http.Request, c apiCall)
 		want   string
 	}{
-		{"run cap", func(w http.ResponseWriter, _ *http.Request, _ apiCall) {
-			w.WriteHeader(http.StatusTooManyRequests)
-			_, _ = io.WriteString(w, `{"error":{"message":"Too many concurrent runs (max 10)"}}`)
-		}, "reason: hermes-rate-limited - HTTP 429; session: a2a-ctx-fail; body tail: "},
+		// The run cap's 429 is retried first: api_runcap_test.go.
 		{"turn failed with text", func(w http.ResponseWriter, _ *http.Request, _ apiCall) {
 			w.Header().Set("X-Hermes-Completed", "false")
 			_, _ = io.WriteString(w, `{"choices":[{"message":{"content":"The provider rate-limited me."},"finish_reason":"error"}],`+
